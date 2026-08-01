@@ -271,3 +271,37 @@
 
         stage.addEventListener('click', function(e) {
             if (currentStep === 0) {
+document.body.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn')) return;
+
+    // BẤM LẦN 1: Bung bài
+    if (currentStep === 0) {
+        c1.classList.remove('shuffle-left');
+        c2.classList.remove('shuffle-center');
+        c3.classList.remove('shuffle-right');
+        
+        setTimeout(() => {
+            c1.classList.add('spread-left');
+            c3.classList.add('spread-right');
+            c2.classList.add('spread-main');
+            title.innerHTML = "✨ Vận mệnh đã định! Chạm thêm lần nữa để lật mở bài giải nghĩa";
+            currentStep = 1;
+        }, 50);
+        return;
+    }
+
+    // BẤM LẦN 2: Lật bài chính giữa và ẩn 2 lá phụ
+    if (currentStep === 1) {
+        c2.classList.add('flipped');
+        c1.classList.add('fade-out');
+        c3.classList.add('fade-out');
+        title.innerHTML = "🎂 Xin hãy đến dự tiệc sinh nhật của tôi! Thông điệp vũ trụ dành cho bạn";
+        
+        setTimeout(() => {
+            c2.classList.add('float-active');
+        }, 800);
+        
+        currentStep = 2;
+        
+    }
+});
